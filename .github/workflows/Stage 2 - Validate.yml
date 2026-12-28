@@ -115,7 +115,9 @@ jobs:
           - os: windows-11-arm
             node-version: 19.x
 
-    runs-on: ${{ matrix.os }}
+    # MACOS26_RUNNER is an org variable, set by hand while our own macOS 26 runner is on.
+    # Without it, the macos-26 legs run on GitHub's runners like the rest.
+    runs-on: ${{ matrix.os == 'macos-26' && vars.MACOS26_RUNNER || matrix.os }}
 
     steps:
       - uses: actions/setup-node@v7
