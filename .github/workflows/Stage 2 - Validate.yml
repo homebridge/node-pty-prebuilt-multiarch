@@ -120,11 +120,6 @@ jobs:
     runs-on: ${{ matrix.os == 'macos-26' && vars.MACOS26_RUNNER || matrix.os }}
 
     steps:
-      # GitHub's runners start empty; ours keeps files from the previous job
-      - name: Empty the workspace (self-hosted only)
-        if: runner.environment == 'self-hosted'
-        run: find "$GITHUB_WORKSPACE" -mindepth 1 -delete
-
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
